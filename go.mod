@@ -12,7 +12,7 @@ require (
 	github.com/charmbracelet/ultraviolet v0.0.0-20261008173134-6b8d4baf91b4
 	github.com/charmbracelet/x/ansi v0.11.9
 	github.com/charmbracelet/x/term v0.2.2
-	github.com/gomnium/gomnium v0.0.0-20261118160057-b98658279dbc
+	github.com/gomnium/gomnium v0.0.0-20261202113104-c9649ec71ec9
 	github.com/mattn/go-sqlite3 v1.14.28
 	go.yaml.in/yaml/v3 v3.0.5
 	golang.org/x/text v0.43.0

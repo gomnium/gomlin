@@ -80,8 +80,8 @@ github.com/go-test/deep v1.0.3/go.mod h1:wGDj63lr65AM2AQyKZd/NYHGb0R+1RLqB8NKt3a
 github.com/go-viper/mapstructure/v2 v2.5.0 h1:vM5IJoUAy3d7zRSVtIwQgBj7BiWtMPfmPEgAXnvj1Ro=
 github.com/go-viper/mapstructure/v2 v2.5.0/go.mod h1:oJDH3BJKyqBA2TXFhDsKDGDTlndYOZ6rGS0BRZIxGhM=
 github.com/golang/groupcache v0.0.0-20210331224755-41bb18bfe9da/go.mod h1:cIg4eruTrX1D+g88fzRXU5OdNfaM+9IcxsU14FzY7Hc=
-github.com/gomnium/gomnium v0.0.0-20261118160057-b98658279dbc h1:1ZW8sbnuz7tyWtg0ezLbqQGcEsAKgDEcH/MNUXLjI9Y=
-github.com/gomnium/gomnium v0.0.0-20261118160057-b98658279dbc/go.mod h1:DdipgtYnWItSdbtP5qW4kMo9u0P296mNOc3h2zN5mew=
+github.com/gomnium/gomnium v0.0.0-20261202113104-c9649ec71ec9 h1:LmRUIC954LxW+lCo4T6E0sp+E6wwVxXIyWW9riObERM=
+github.com/gomnium/gomnium v0.0.0-20261202113104-c9649ec71ec9/go.mod h1:DdipgtYnWItSdbtP5qW4kMo9u0P296mNOc3h2zN5mew=
 github.com/google/go-cmp v0.7.0 h1:wk8382ETsv4JYUZwIsn6YpYiWiBsYLSJiTsyBybVuN8=
 github.com/google/go-cmp v0.7.0/go.mod h1:pXiqmnSA92OHEEa9HXL2W4E7lf9JzCmGVUdgjX3N/iU=
 github.com/google/uuid v1.6.0 h1:NIvaJDMOsjHA8n1jAhLSgzrAzy1Hgr+hNrb57e+94F0=

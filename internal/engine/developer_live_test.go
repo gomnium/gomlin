@@ -65,7 +65,7 @@ func TestLiveDeveloperAccess(t *testing.T) {
 	t.Log("ACP developer session configured; starting one download and issue-read check")
 	_, err = session.Prompt(ctx, fmt.Sprintf(`Test the developer permissions in this empty scratch checkout. Run these commands using your normal workspace permissions. Finish after one attempt. Report any failure.
 curl --fail --silent --show-error "$GOMLIN_ISSUES_URL/%d" -o issue.json
-GOFLAGS=-modcacherw GOWORK=off GOMODCACHE="$PWD/modules" go mod download golang.org/x/text@v0.43.0 github.com/gomnium/gomnium@v0.0.0-20261118160057-b98658279dbc
+GOFLAGS=-modcacherw GOWORK=off GOMODCACHE="$PWD/modules" go mod download golang.org/x/text@v0.43.0 github.com/gomnium/gomnium@v0.0.0-20261202113104-c9649ec71ec9
 `, iid))
 	if err != nil {
 		t.Fatal(err)
@@ -77,7 +77,7 @@ GOFLAGS=-modcacherw GOWORK=off GOMODCACHE="$PWD/modules" go mod download golang.
 	}
 	for path, want := range map[string]string{
 		"golang.org/x/text/@v/v0.43.0":                                     "h1:1QivrlhwAsnMOcqgOdl9my7s9OyZl8O5/UGUTJVXoWc=",
-		"github.com/gomnium/gomnium/@v/v0.0.0-20261118160057-b98658279dbc": "h1:1ZW8sbnuz7tyWtg0ezLbqQGcEsAKgDEcH/MNUXLjI9Y=",
+		"github.com/gomnium/gomnium/@v/v0.0.0-20261202113104-c9649ec71ec9": "h1:LmRUIC954LxW+lCo4T6E0sp+E6wwVxXIyWW9riObERM=",
 	} {
 		base := filepath.Join(dir, "modules/cache/download", path)
 		hash, err := os.ReadFile(base + ".ziphash")
