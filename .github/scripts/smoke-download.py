@@ -87,7 +87,7 @@ def smoke(binaries, revision, directory):
     client = binaries / ("gomlin" + extension)
     server = binaries / ("gomlin-server" + extension)
     forge, cert = serve_forge(directory)
-    with closing(forge):
+    with forge:
         try:
             token = secrets.token_hex(32)
             state = directory / "state"
