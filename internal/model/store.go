@@ -26,7 +26,15 @@ func Open(ctx context.Context, directory string) (*Store, error) {
 	if e = f.Close(); e != nil {
 		return nil, e
 	}
-	u := url.URL{Scheme: "file", Path: file, RawQuery: "_foreign_keys=on&_busy_timeout=5000&_journal_mode=WAL"}
+	absolute, e := filepath.Abs(file)
+	if e != nil {
+		return nil, e
+	}
+	uriPath := filepath.ToSlash(absolute)
+	if volume := filepath.VolumeName(absolute); len(volume) == 2 && volume[1] == ':' {
+		uriPath = "/" + uriPath
+	}
+	u := url.URL{Scheme: "file", Path: uriPath, RawQuery: "_foreign_keys=on&_busy_timeout=5000&_journal_mode=WAL"}
 	db, e := sql.Open("sqlite3", u.String())
 	if e != nil {
 		return nil, e
