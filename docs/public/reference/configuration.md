@@ -4,9 +4,11 @@ Gomlin reads three JSON files. The account and the location determine which sett
 
 | File | Who reads it | Where it belongs |
 | --- | --- | --- |
-| `server.json` | `gomlin-server`, as the service account | On Linux, `$XDG_CONFIG_HOME/gomlin/server.json`, or `~/.config/gomlin/server.json` when XDG_CONFIG_HOME is unset. An explicit `--config` selects another file. |
+| `server.json` | `gomlin-server`, as the service account | `gomlin/server.json` under the OS user configuration directory. An explicit `--config` selects another file. |
 | `.gomlin.json` | The server, through the configured account | At the root of each participating repository on **its default branch**. The leading dot is part of the filename. |
-| `client.json` | `gomlin`, as the dashboard user | `$XDG_CONFIG_HOME/gomlin-v2/client.json`, or `~/.config/gomlin-v2/client.json`. Optional. |
+| `client.json` | `gomlin`, as the dashboard user | Optional `gomlin/client.json` under the OS user configuration directory. |
+
+The configuration directory is `$XDG_CONFIG_HOME` (default `~/.config`) on Linux, `~/Library/Application Support` on macOS, and `%APPDATA%` on Windows. The client also reads its earlier `gomlin-v2/client.json` under `$XDG_CONFIG_HOME` or `~/.config` when its current file is absent. On Windows, store tokens and server state in directories whose inherited access permissions restrict access to the intended account and administrators. Use a local disk for the SQLite state database.
 
 The source tree includes `examples/server.json`, `examples/project.gomlin.json` and `examples/client.json`. The `examples/server.vm-ai.json` configuration uses the shared skills repository and task-specific planner and recovery instructions. Check its repository paths and permissions before using it.
 
@@ -194,7 +196,7 @@ Omitted overrides inherit server policy. A supplied array replaces the inherited
 
 ## Dashboard client settings
 
-All fields in `client.json` are optional. On `vm-ai`, running `gomlin` as `aiagent` can discover the local operator token and API URL from the server configuration. A different login such as `lab` resolves its own config directory. For a remote client, configure its endpoint and a token file readable on that machine.
+All fields in `client.json` are optional. When the client and server run as the same user, the client can discover the local operator token path and API URL from that user’s server configuration. Each login resolves its own configuration directory. For a remote client, configure its endpoint and a token file readable on that machine.
 
 | Field | Value and effect |
 | --- | --- |
