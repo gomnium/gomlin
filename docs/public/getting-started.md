@@ -1,21 +1,27 @@
 # Install the server and connect a client
 
-From the repository root, build on the machine that will run the binary. The Linux server needs Go 1.27, Git, a C compiler for SQLite, access to your Gomnium Go module, and the ACP adapters named in your configuration. The Mac client only needs the Go build tools and module access at build time.
+Download the [latest native archive](https://github.com/gomnium/gomlin/releases/latest) for Windows x64, Linux x64, or macOS on Apple Silicon. Each archive contains the terminal client and server. Extract both wherever you want to run them. On Linux and macOS, use `./gomlin --version` and `./gomlin-server --version` from that directory. In Windows PowerShell, use `.\gomlin.exe --version` and `.\gomlin-server.exe --version`.
 
-```sh
-make verify build
-./dist/gomlin-server --version
-./dist/gomlin --version
-./dist/gomlin-server --check-config --config examples/server.json
+To host a server, install Git and the ACP adapters referenced by your profiles. Use Git for Windows 2.47 or newer when hosting on Windows. Its POSIX shell runs project verification commands. Copy the included `server.example.json` to `server.json`. Set the forge URL and group or organization to match your account. Set the state directory, token files and skill paths to absolute paths on the host. A Windows JSON path can use forward slashes, for example `C:/Gomlin/state`. The client needs a running server's URL and operator token.
+
+For a source build, install Go 1.27 and a C compiler for SQLite (MinGW-w64 x64 on Windows), then build both commands from the repository root. The Unix Makefile also runs the verification suite and embeds build metadata with `make verify build`.
+
+### Windows server and client
+
+After setting the paths, credentials, skills and adapters in `server.json`, run these commands from the extracted directory in PowerShell.
+
+```powershell
+.\gomlin-server.exe --config .\server.json --check-config
+.\gomlin-server.exe --config .\server.json --foreground
 ```
 
-The last command validates the file without starting workers. For a Mac client alone, run `go build -trimpath -o gomlin ./cmd/gomlin`. Build numbers and timestamps are embedded by `make build`.
+Open another PowerShell window and run `.\gomlin.exe --server http://127.0.0.1:8791 --token-file C:/Gomlin/config/operator.token`. Use the address and token file selected in your configuration.
 
-### Server on vm-ai
+### Unix server example
 
 Use a separate state directory for this preview. A live server can immediately claim existing `ai-ready` issues. Use a test group or stop the old controller before pointing both versions at the same group.
 
-1. As the service user, copy `examples/server.json` to `~/.config/gomlin-v2/server.json`. Set the GitLab group or [named GitHub and GitLab accounts](reference/configuration.md#connecting-more-accounts), adapter command and skill paths. An adapter command is an argument array, so Node and the absolute path to the adapter entry point can be separate elements.
+1. As the service user, copy `server.example.json` (or `examples/server.json` in a checkout) to `~/.config/gomlin-v2/server.json`. Set `api_token_file` to the absolute operator token path used below. Set the GitLab group or [named GitHub and GitLab accounts](reference/configuration.md#connecting-more-accounts), adapter command and skill paths. An adapter command is an argument array, so Node and the absolute path to the adapter entry point can be separate elements.
 2. Point `gitlab.token_file` at the service user's existing GitLab group token file. Gomlin uses that bot for issue/MR operations and Git over HTTPS. Set the Git committer name and email for the service account. Confirm its account can create issues, push working branches and merge into the integration branch.
 3. Create the single-operator API credential if it does not already exist. Copy it to your client through your usual private channel. Keep the GitLab credential on the VM.
 
@@ -28,7 +34,7 @@ install -d -m 700 "$HOME/.config/gomlin-v2"
 5. Start the preview. Interactive startup opens the local TUI when the server is ready. Closing this TUI leaves the server running. Use `-d` to start detached or `--foreground` for a service manager; send that service SIGTERM for a clean shutdown. Startup verifies the provider, skills and configured adapters before listening. OpenAI and Anthropic profiles check the configured service user's CLI login. Other adapters are checked through ACP initialization, session creation and requested model/mode selection. An adapter that only checks credentials on its first model request can still fail on the first turn.
 
 ```sh
-./dist/gomlin-server --config "$HOME/.config/gomlin-v2/server.json"
+./gomlin-server --config "$HOME/.config/gomlin-v2/server.json"
 ```
 
 On the VM, run `gomlin` as the service account to reconnect after pressing **q**. The client reads `listen` and `api_token_file` from the account’s `gomlin/server.json` under its OS configuration directory (on Linux, `$XDG_CONFIG_HOME` or `~/.config`). It also recognizes the earlier `gomlin-v2/server.json` location. This requires a fixed loopback port. If the server is stopped, run `gomlin-server` to start it and open the dashboard.
