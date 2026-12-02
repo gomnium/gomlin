@@ -4,7 +4,7 @@ Gomlin runs agent workflows against issues in enrolled Git repositories. Choose 
 
 | Question | Guide |
 | --- | --- |
-| How do I start the server on Linux and connect from my Mac? | [Install and connect](getting-started.md) |
+| How do I run the server and connect a client on Windows, macOS or Linux? | [Install and connect](getting-started.md) |
 | What should I configure globally or per repository? | [Configuration and enrollment](reference/configuration.md) |
 | Where does the planner read my code and skills? | [Agent sessions and skills](features/acp.md) |
 | What happens between queueing and a manual merge? | [Issues, branches and verification](features/issues.md) |
