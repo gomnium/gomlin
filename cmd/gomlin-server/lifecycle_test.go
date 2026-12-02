@@ -4,12 +4,14 @@ import (
 	"bufio"
 	"bytes"
 	"context"
+	"errors"
 	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"syscall"
 	"testing"
@@ -21,6 +23,26 @@ import (
 	"github.com/gomnium/gomlin/internal/model"
 	"github.com/gomnium/gomlin/internal/protocol"
 )
+
+// A detached Windows process has no console to receive a graceful control event.
+// Terminating it also exercises the state lock's release on process exit.
+func stopFixture(cmd *exec.Cmd) error {
+	if runtime.GOOS == "windows" {
+		if err := cmd.Process.Kill(); err != nil {
+			return err
+		}
+		err := cmd.Wait()
+		var exit *exec.ExitError
+		if errors.As(err, &exit) {
+			return nil
+		}
+		return err
+	}
+	if err := cmd.Process.Signal(syscall.SIGTERM); err != nil {
+		return err
+	}
+	return cmd.Wait()
+}
 
 // Use the same foreground service fixture as the restart test. The detached
 // launcher communicates with it through the production readiness pipe.
@@ -51,10 +73,7 @@ func TestDetachedStartup(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer func() {
-		if err := child.Process.Signal(syscall.SIGTERM); err != nil {
-			t.Error(err)
-		}
-		if err := child.Wait(); err != nil {
+		if err := stopFixture(child); err != nil {
 			t.Errorf("detached service shutdown: %v", err)
 		}
 	}()
@@ -70,7 +89,17 @@ func TestDetachedStartup(t *testing.T) {
 
 func TestDetachedRejectsUnreachableAPI(t *testing.T) {
 	// Simulate a child that reports readiness and exits before serving HTTP.
-	cmd := exec.CommandContext(t.Context(), "sh", "-c", `echo 'READY 127.0.0.1:0' >&3`)
+	if os.Getenv("GOMLIN_TEST_UNREACHABLE_API") == "1" {
+		pipe, err := startupPipe()
+		if err != nil || pipe == nil {
+			t.Fatalf("missing startup pipe: %v", err)
+		}
+		fmt.Fprintln(pipe, "READY 127.0.0.1:0")
+		pipe.Close()
+		return
+	}
+	cmd := exec.CommandContext(t.Context(), os.Args[0], "-test.run=^TestDetachedRejectsUnreachableAPI$")
+	cmd.Env = append(os.Environ(), "GOMLIN_TEST_UNREACHABLE_API=1")
 	dir := t.TempDir()
 	address, err := startDetached(cmd, dir, "fixture-operator-token")
 	if address != "" || err == nil || !strings.Contains(err.Error(), "failed its startup check") ||
@@ -158,11 +187,8 @@ func TestForegroundLifecycle(t *testing.T) {
 			if err = api.JSON(ctx, "GET", "overview", nil, &view); err != nil || view.MaxRunners != 2 || len(view.Jobs) != 1 || view.Jobs[0].Status != "merged" || view.Jobs[0].Issue != 4 {
 				t.Fatalf("restarted overview %+v: %v", view, err)
 			}
-			if err = cmd.Process.Signal(syscall.SIGTERM); err != nil {
-				t.Fatal(err)
-			}
-			err = cmd.Wait()
-			waited = true
+			err = stopFixture(cmd)
+			waited = cmd.ProcessState != nil
 			if err != nil {
 				t.Fatalf("shutdown: %v, %s", err, diagnostic.String())
 			}

@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"flag"
+	"github.com/gomnium/gomlin/internal/filelock"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -11,7 +12,6 @@ import (
 	"path/filepath"
 	"strings"
 	"sync/atomic"
-	"syscall"
 	"testing"
 	"time"
 )
@@ -42,6 +42,9 @@ func serverTestConfig(t *testing.T, dir, listen string) (string, string) {
 	config["state_dir"] = dir
 	config["api_token_file"] = token
 	config["gitlab"].(map[string]any)["token_file"] = filepath.Join(dir, "gitlab-token")
+	for name, entry := range config["skills"].(map[string]any) {
+		entry.(map[string]any)["path"] = filepath.Join(dir, "skills", name, "SKILL.md")
+	}
 	bytes, err := json.Marshal(config)
 	if err != nil {
 		t.Fatal(err)
@@ -111,7 +114,7 @@ func TestServerStartupModes(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer lock.Close()
-	if err = syscall.Flock(int(lock.Fd()), syscall.LOCK_EX|syscall.LOCK_NB); err != nil {
+	if err = filelock.Try(lock); err != nil {
 		t.Fatal(err)
 	}
 	testRun("prevent duplicate foreground process", "another server owns", "--foreground", "--config", file)

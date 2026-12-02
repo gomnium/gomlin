@@ -12,6 +12,7 @@ import (
 	"github.com/gomnium/gomlin/internal/client"
 	"github.com/gomnium/gomlin/internal/config"
 	"github.com/gomnium/gomlin/internal/engine"
+	"github.com/gomnium/gomlin/internal/filelock"
 	"github.com/gomnium/gomlin/internal/issues/providers"
 	"github.com/gomnium/gomlin/internal/model"
 	"io"
@@ -118,8 +119,8 @@ func run() error {
 		fmt.Println("Gomlin server ready at", address)
 		return nil
 	}
-	bin := filepath.Join(filepath.Dir(exe), "gomlin")
-	if _, err = os.Stat(bin); err != nil {
+	bin, err := exec.LookPath(filepath.Join(filepath.Dir(exe), "gomlin"))
+	if err != nil {
 		bin, err = exec.LookPath("gomlin")
 		if err != nil {
 			return fmt.Errorf("server ready at %s; install the gomlin client to open its dashboard", address)
@@ -149,6 +150,17 @@ func probeStatus(address, token string) error {
 	return nil
 }
 
+const startupEnv = "GOMLIN_STARTUP_FD"
+
+func startupPipe() (*os.File, error) {
+	value, ok := os.LookupEnv(startupEnv)
+	if !ok {
+		return nil, nil
+	}
+	os.Unsetenv(startupEnv)
+	return inheritedPipe(value)
+}
+
 // startDetached reaps a failed child. The caller owns the ready process.
 func startDetached(cmd *exec.Cmd, stateDir, token string) (string, error) {
 	if err := os.MkdirAll(stateDir, 0700); err != nil {
@@ -165,11 +177,11 @@ func startDetached(cmd *exec.Cmd, stateDir, token string) (string, error) {
 		return "", err
 	}
 	defer log.Close()
-	cmd.Env = append(cmd.Environ(), "GOMLIN_STARTUP_FD=3")
-	cmd.ExtraFiles = []*os.File{w}
+	if err := configureDetached(cmd, w); err != nil {
+		return "", err
+	}
 	cmd.Stdout = log
 	cmd.Stderr = log
-	cmd.SysProcAttr = &syscall.SysProcAttr{Setsid: true}
 	if err = cmd.Start(); err != nil {
 		return "", err
 	}
@@ -178,7 +190,9 @@ func startDetached(cmd *exec.Cmd, stateDir, token string) (string, error) {
 	status := strings.TrimSpace(string(data))
 	if addr, ready := strings.CutPrefix(status, "READY "); err == nil && ready {
 		if err := probeStatus("http://"+addr, token); err != nil {
-			_ = cmd.Process.Signal(syscall.SIGTERM)
+			if err := cmd.Process.Signal(syscall.SIGTERM); err != nil {
+				_ = cmd.Process.Kill()
+			}
 			kill := time.AfterFunc(10*time.Second, func() { _ = cmd.Process.Kill() })
 			_ = cmd.Wait()
 			kill.Stop()
@@ -193,11 +207,11 @@ func startDetached(cmd *exec.Cmd, stateDir, token string) (string, error) {
 	return "", fmt.Errorf("server exited before reporting readiness; see %s", log.Name())
 }
 func service(cfg config.Config, token, path string) (failure error) {
-	var notify *os.File
-	if os.Getenv("GOMLIN_STARTUP_FD") == "3" {
-		os.Unsetenv("GOMLIN_STARTUP_FD")
-		syscall.CloseOnExec(3)
-		notify = os.NewFile(3, "startup")
+	notify, err := startupPipe()
+	if err != nil {
+		return err
+	}
+	if notify != nil {
 		defer func() {
 			if notify != nil {
 				if failure != nil {
@@ -217,7 +231,7 @@ func service(cfg config.Config, token, path string) (failure error) {
 		return err
 	}
 	defer lock.Close()
-	if syscall.Flock(int(lock.Fd()), syscall.LOCK_EX|syscall.LOCK_NB) != nil {
+	if filelock.Try(lock) != nil {
 		return errors.New("another server owns this state directory")
 	}
 	provider, err := providers.New(cfg)
