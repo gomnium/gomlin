@@ -8,7 +8,6 @@ import (
 	"os/exec"
 	"strconv"
 	"strings"
-	"syscall"
 	"testing"
 	"time"
 )
@@ -40,7 +39,7 @@ func TestAgentProcess(t *testing.T) {
 		child := exec.Command(os.Args[0], "-test.run=^TestAgentProcess$", "--", "descendant")
 		child.Stdout = os.Stdout
 		if mode == "tree-separate-group" || mode == "tree-busy" {
-			child.SysProcAttr = &syscall.SysProcAttr{Setpgid: true}
+			setTestProcessGroup(child)
 		}
 		if err := child.Start(); err != nil {
 			os.Exit(9)
@@ -50,8 +49,7 @@ func TestAgentProcess(t *testing.T) {
 		}
 	}
 	if mode == "moved-group" {
-		group, err := syscall.Getpgid(os.Getppid())
-		if err != nil || syscall.Setpgid(0, group) != nil {
+		if err := joinTestParentGroup(); err != nil {
 			os.Exit(9)
 		}
 	}

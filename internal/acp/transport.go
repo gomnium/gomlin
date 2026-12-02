@@ -108,7 +108,7 @@ type transport struct {
 	life         context.Context
 	cancel       context.CancelCauseFunc
 	done         chan struct{}
-	lifetime     *os.File
+	lifetime     io.Closer
 	exited       chan struct{}
 	exitErr      error // published by closing exited
 
@@ -213,7 +213,11 @@ func (p *transport) send(ctx context.Context, msg message) error {
 	}
 	interrupted := make(chan struct{})
 	unwatch := context.AfterFunc(ctx, func() {
-		_ = p.in.SetWriteDeadline(time.Now())
+		if err := p.in.SetWriteDeadline(time.Now()); err != nil {
+			// A synchronous Windows pipe has no write deadline. Terminating
+			// the job closes its read endpoint and releases the pending write.
+			p.stop(context.Cause(ctx))
+		}
 		close(interrupted)
 	})
 	_, err = p.in.Write(append(payload, '\n'))
@@ -222,6 +226,7 @@ func (p *transport) send(ctx context.Context, msg message) error {
 	}
 	_ = p.in.SetWriteDeadline(time.Time{})
 	if err != nil {
+		err = normalizePipeWriteError(err)
 		cause := ctx.Err()
 		brokenPipe := cause == nil && errors.Is(err, syscall.EPIPE)
 		if brokenPipe {

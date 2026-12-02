@@ -5,8 +5,10 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"strings"
 )
 
@@ -110,21 +112,38 @@ func (p Profile) Prepare(source []string) ([]string, error) {
 	if err := p.checkMode(); err != nil {
 		return nil, err
 	}
-	if _, err := exec.LookPath(p.Binary); err != nil {
+	adapter, err := exec.LookPath(p.Binary)
+	if err != nil {
 		return nil, &SetupError{"executable_missing", "install the configured ACP adapter in the service user's PATH"}
+	}
+	if runtime.GOOS == "windows" {
+		switch strings.ToLower(filepath.Ext(adapter)) {
+		case ".cmd", ".bat", ".ps1":
+			return nil, &SetupError{"unsupported_settings", "set the ACP command to the adapter executable or to its interpreter and script, such as node.exe followed by the adapter's JavaScript entry point"}
+		}
 	}
 	var env []string
 	for _, entry := range source {
 		key, _, _ := strings.Cut(entry, "=")
+		if runtime.GOOS == "windows" {
+			key = strings.ToUpper(key)
+		}
 		if _, override := p.Environment[key]; override {
 			continue
+		}
+		if runtime.GOOS == "windows" {
+			switch key {
+			case "SYSTEMROOT", "WINDIR", "COMSPEC", "PATHEXT", "USERPROFILE", "APPDATA", "LOCALAPPDATA", "TEMP", "TMP", "HOMEDRIVE", "HOMEPATH", "SYSTEMDRIVE", "PROCESSOR_ARCHITECTURE", "PROGRAMFILES", "PROGRAMFILES(X86)", "PROGRAMDATA":
+				env = append(env, entry)
+				continue
+			}
 		}
 		switch key {
 		case "HOME", "PATH", "USER", "LOGNAME", "LANG", "LC_ALL", "TERM", "TZ", "TMPDIR", "GOTMPDIR", "GOPATH", "GOCACHE", "GOMODCACHE", "GOPRIVATE", "GONOSUMDB", "GONOPROXY", "GOROOT", "GOTOOLCHAIN", "CODEX_HOME", "CLAUDE_CONFIG_DIR", "XDG_CONFIG_HOME", "XDG_DATA_HOME", "XDG_CACHE_HOME", "XDG_RUNTIME_DIR", "DBUS_SESSION_BUS_ADDRESS", "GIT_AUTHOR_NAME", "GIT_AUTHOR_EMAIL", "GIT_COMMITTER_NAME", "GIT_COMMITTER_EMAIL", "SSL_CERT_FILE", "SSL_CERT_DIR":
 			env = append(env, entry)
 		}
 	}
-	env = append(env, "SSH_ASKPASS=/bin/false", "GIT_ASKPASS=/bin/false", "GIT_TERMINAL_PROMPT=0", "GIT_CONFIG_NOSYSTEM=1", "GIT_CONFIG_GLOBAL=/dev/null")
+	env = append(env, "SSH_ASKPASS=/bin/false", "GIT_ASKPASS=/bin/false", "GIT_TERMINAL_PROMPT=0", "GIT_CONFIG_NOSYSTEM=1", "GIT_CONFIG_GLOBAL="+os.DevNull)
 	for k, v := range p.Environment {
 		env = append(env, k+"="+v)
 	}
@@ -133,7 +152,7 @@ func (p Profile) Prepare(source []string) ([]string, error) {
 	var key, binary string
 	switch p.Provider {
 	case "openai":
-		key, binary = "CODEX_PATH", "codex"
+		key, binary = "CODEX_PATH", codexBinary
 	case "anthropic":
 		key, binary = "CLAUDE_CODE_EXECUTABLE", "claude"
 	}
