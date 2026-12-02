@@ -4,9 +4,6 @@
 *.db
 *.db-wal
 *.db-shm
-/site/
 /.venv/
 /.cache/
 /coverage.out
-
-/.pages-cache/

@@ -31,29 +31,8 @@ GitHub Actions runs `make verify build` on the head commit of each pull request 
 
 ## Documentation
 
-Edit Gomlin's Markdown and assets in `docs/`. The shared Gomnium documentation repository consumes these sources and owns the site build, validation and publication. To preview changes locally, install the pinned generator in a Python 3.11+ virtual environment and run it from the repository root.
-
-```sh
-python3 -m venv .venv
-. .venv/bin/activate
-python -m pip install -r requirements-docs.txt
-python internal/scripts/build_docs.py serve
-```
-
-Use `python internal/scripts/build_docs.py build --strict` for a strict local preview in `site/`. The Markdown pages under `docs/` are the source. Add new topics to the [index](../guide.md) and `zensical.toml`. The [ADR register](../decisions/index.md) explains how to record and supersede decisions.
+See [gomnium/Docs](https://github.com/gomnium/Docs) for the shared preview and deployment. Maintain guides here and add new topics to the [index](../guide.md).
 
 Before deployment, the operator still needs to test live provider and ACP authentication, the installation's own credentials and CI pipelines, and manual merging on a test project.
 
 Run the Paperless connector fixtures with `python3 -m unittest discover -s examples/workers -p "test_*.py"`. They exercise cursor pagination, accepted tag IDs and additive updates with a fake Paperless API.
-
-### Reusing the documentation landing page
-
-The home page selects `product.html` in its Markdown front matter. The Read the docs button opens the topic index in `guide.md`. The shared landing header builds its Docs menu from the top-level pages in the Zensical navigation and uses the same theme switch as the guide.
-
-To use the layout for another project, copy `overrides/product.html`, `docs/assets/stylesheets/landing.css`, and `docs/assets/javascripts/landing.js`. The header lives in `overrides/landing.html`, its landing partials in `overrides/partials/`, and `docs/assets/stylesheets/landing-header.css`. For the page contribution link and footer styling, also copy `overrides/main.html` and `docs/assets/stylesheets/docs.css`. Set `project.edit_uri` to your provider’s edit path for the docs source directory. Copy the theme and landing settings from `zensical.toml`, then set the site name, repository URL, guide link and artwork. Image and guide paths are relative to the generated site root so the same template works under a Pages project path.
-
-In `project.extra.landing`, edit `topics` to change each footer link’s title, description, or destination. Set `docs_heading` for the section title and `guide` for the hero button. Copy `internal/scripts/build_docs.py` to include build information. The local preview shows a checkout-specific `local.<commit count>` label and the first eight characters of the commit hash.
-
-Edit `project.site_description` for the permanent introduction beneath the title and `project.extra.landing.messages` for the rotating examples below it. The first line also appears with reduced motion or scripts disabled. Each theme has its own image, text, button and overlay colors. Gomlin uses the original Terminal Horizon illustration in both themes.
-
-Edit `docs/roadmap.json` to update the proposed milestones. Each entry takes a `date` in `YYYY-MM-DD` format, a `title`, and a `description`. The docs build sorts them by date, keeping file order for ties. An empty array hides the section. Set `project.extra.landing.roadmap_file` to point another project at its own file.
