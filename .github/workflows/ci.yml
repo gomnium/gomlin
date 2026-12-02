@@ -30,8 +30,7 @@ jobs:
       - name: Verify and build client and server
         run: make verify build
 
-      - name: Report coverage
-        if: github.event_name == 'push'
-        run: |
-          make coverage
-          go tool cover -func=coverage.out | awk '/^total:/ {print "Go statement coverage: " $NF}' >> "$GITHUB_STEP_SUMMARY"
+      - run: make coverage
+      - uses: gomnium/Gomnium/.github/actions/go-coverage@main
+        with:
+          profile: coverage.out
