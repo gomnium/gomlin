@@ -7,7 +7,7 @@ repo=${GITHUB_REPOSITORY:?}
 sha=${GITHUB_SHA:?}
 tag="main-$sha"
 title="Gomlin main ${sha:0:12}"
-assets=(gomlin-linux-amd64.tar.gz gomlin-darwin-amd64.tar.gz gomlin-darwin-arm64.tar.gz gomlin-windows-amd64.zip)
+assets=(gomlin-linux-amd64.tar.gz gomlin-darwin-arm64.tar.gz gomlin-windows-amd64.zip)
 sha256sum "${assets[@]}" > SHA256SUMS
 
 main_head() {
@@ -41,7 +41,7 @@ else
     exit 1
   fi
   gh release create "$tag" -R "$repo" --draft --target "$sha" --title "$title" \
-    --notes "Built from [$sha](https://github.com/$repo/commit/$sha). Windows includes the client. Linux and macOS include the client and server."
+    --notes "Built from [$sha](https://github.com/$repo/commit/$sha). Every archive includes the native client and server."
 fi
 
 gh release upload "$tag" -R "$repo" --clobber "${assets[@]}" SHA256SUMS
