@@ -1,5 +1,7 @@
 # Gomlin
 
+[![Go coverage](https://raw.githubusercontent.com/gomnium/Gomlin/coverage-badge/go-coverage.svg)](https://github.com/gomnium/Gomlin/actions/workflows/ci.yml)
+
 Gomlin runs configurable agent workflows on Git repositories. Plan a ticket, save a draft or queue it, and review the verified merge request. The server owns the work. The terminal dashboard connects over HTTP. Connect GitLab groups and GitHub organizations to the same server and search their enrolled repositories in the project picker.
 
 ## Build
