@@ -11,12 +11,11 @@ make verify build
 ./dist/gomlin-server --check-config --config examples/server.json
 ```
 
-Use Go 1.27, Git, a C compiler for SQLite and access to the Gomnium module. To connect a server and client, follow the [installation guide](docs/getting-started.md).
+Use Go 1.27, Git, a C compiler for SQLite and access to the Gomnium module. To connect a server and client, follow the [installation guide](docs/public/getting-started.md).
 
-- [Documentation and topic index](docs/guide.md)
-- [Configuration and project enrollment](docs/reference/configuration.md)
-- [Workflow and merge behavior](docs/features/issues.md)
-- [Architecture decisions](docs/decisions/index.md)
-- [Development and tests](docs/development/testing.md)
+- [Documentation and topic index](docs/public/guide.md)
+- [Configuration and project enrollment](docs/public/reference/configuration.md)
+- [Workflow and merge behavior](docs/public/features/issues.md)
+- [Development and tests](docs/public/development/testing.md)
 
-The [agent guide](AGENTS.md) maps a change to the relevant docs and source.
+Contributors can start with the [engineering records](docs/internal/README.md) and [agent guide](AGENTS.md).
