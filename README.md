@@ -4,6 +4,17 @@
 
 Gomlin runs configurable agent workflows on Git repositories. Plan a ticket, save a draft or queue it, and review the verified merge request. The server owns the work. The terminal dashboard connects over HTTP. Connect GitLab groups and GitHub organizations to the same server and search their enrolled repositories in the project picker.
 
+## Downloads
+
+The [latest main build](https://github.com/gomnium/Gomlin/releases/latest) includes the commit ID and SHA-256 checksums. Extract the archive and run `gomlin --version` to see which build you have.
+
+| Platform | Contents |
+| --- | --- |
+| [Linux x64](https://github.com/gomnium/Gomlin/releases/latest/download/gomlin-linux-amd64.tar.gz) | Client and server |
+| [macOS Apple Silicon](https://github.com/gomnium/Gomlin/releases/latest/download/gomlin-darwin-arm64.tar.gz) | Client and server |
+| [macOS Intel](https://github.com/gomnium/Gomlin/releases/latest/download/gomlin-darwin-amd64.tar.gz) | Client and server |
+| [Windows x64](https://github.com/gomnium/Gomlin/releases/latest/download/gomlin-windows-amd64.zip) | Native client for a running Gomlin server |
+
 ## Build
 
 ```sh

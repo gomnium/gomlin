@@ -14,5 +14,6 @@
 | 0010 | Workflow | [Reconcile provider-confirmed ticket outcomes](workflow/0010-external-outcomes.md) |
 | 0011 | Workflow | [Persist a review checkpoint for each ticket](workflow/0011-review-checkpoints.md) |
 | 0012 | Providers | [Route projects across forge accounts](providers/0012-forge-accounts.md) |
+| 0013 | Runtime | [Ship the client and server together on each host platform](runtime/0013-native-hosts.md) |
 
 Use the next unused number across all areas. Place the record in the appropriate area folder. Include status, context, decision, rationale and consequences. Link it here and reference the affected public guide and implementation from the record. For a replacement, mark the previous record superseded and link both directions. Correct factual mistakes directly. Keep routine implementation details in the topic guide.
