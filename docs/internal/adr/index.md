@@ -15,4 +15,4 @@
 | 0011 | Workflow | [Persist a review checkpoint for each ticket](workflow/0011-review-checkpoints.md) |
 | 0012 | Providers | [Route projects across forge accounts](providers/0012-forge-accounts.md) |
 
-Use the next unused number across all areas. Place the record in the appropriate area folder. Include status, context, decision, rationale and consequences. Link it here, in the affected guide and in the site navigation. For a replacement, mark the previous record superseded and link both directions. Correct factual mistakes directly. Keep routine implementation details in the topic guide.
+Use the next unused number across all areas. Place the record in the appropriate area folder. Include status, context, decision, rationale and consequences. Link it here and reference the affected public guide and implementation from the record. For a replacement, mark the previous record superseded and link both directions. Correct factual mistakes directly. Keep routine implementation details in the topic guide.

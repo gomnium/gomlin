@@ -10,4 +10,4 @@
 
 **Consequences** A client disconnect leaves jobs running. An interrupted worker restarts its stage against the saved checkout. Interactive planner conversations belong to the running server process. Saving a draft makes the issue available after a restart.
 
-[Architecture](../../architecture.md) · [HTTP API](../../reference/api.md)
+[Architecture](../../../public/architecture.md) · [HTTP API](../../../public/reference/api.md)

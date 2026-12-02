@@ -16,8 +16,8 @@ A client can disconnect while a job continues. The server process holds the sche
 
 The provider stores tickets, labels, comments and merge requests. SQLite stores execution state and the policy snapshot. Publication journals record progress while an approved plan becomes one or more provider issues. A planning checkout lives under `state_dir/planning` and is removed when the interactive session closes. A ticket checkout under `state_dir/checkouts` survives a server restart.
 
-Manual tasks use isolated workspaces and a per-task checkpoint. See [manual workers](features/workers.md) and the [skill and workspace decision](decisions/runtime/0007-manual-workers-and-skills.md).
+Manual tasks use isolated workspaces and a per-task checkpoint. See [manual workers](features/workers.md).
 
 After changing the run model in `internal/model/run.go`, run `make generate` to regenerate the Gomnium ORM and Ent bindings, then run the model and workflow tests.
 
-Read the [server boundary decision](decisions/runtime/0001-server-api.md) and the [provider decision](decisions/providers/0002-provider-contract.md) before changing ownership between packages.
+See the [HTTP API](reference/api.md) for the client boundary and [issue providers](features/providers.md) for adapter responsibilities.

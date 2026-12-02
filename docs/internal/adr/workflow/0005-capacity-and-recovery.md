@@ -10,4 +10,4 @@
 
 **Consequences** A dashboard can show one reserved runner and zero live workers. A repair-limit block affects the individual ticket. Operators can supply new instructions to authorize another repair budget.
 
-[Issue workflow](../../features/issues.md)
+[Issue workflow](../../../public/features/issues.md)

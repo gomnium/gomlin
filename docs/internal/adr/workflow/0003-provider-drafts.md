@@ -10,4 +10,4 @@
 
 **Consequences** Unsaved chat turns are temporary. A single-ticket publication updates the existing draft. Publishing a group of tasks records progress in a local journal so interrupted publication can resume.
 
-[Ticket editor](../../features/tui.md) · [Issue workflow](../../features/issues.md)
+[Ticket editor](../../../public/features/tui.md) · [Issue workflow](../../../public/features/issues.md)

@@ -1,10 +1,10 @@
 # Issues, branches and verification
 
-The server polls enrolled projects for open issues labeled `ai-ready`. A manually labeled issue goes through the same admission path as a planner-approved ticket. Each admitted ticket keeps a snapshot of the policy, skill text, profiles and issue it started with. See [the policy decision](../decisions/workflow/0004-policy-and-verification.md).
+The server polls enrolled projects for open issues labeled `ai-ready`. A manually labeled issue goes through the same admission path as a planner-approved ticket. Each admitted ticket keeps a snapshot of the policy, skill text, profiles and issue it started with.
 
 For a single ticket, the server prepares `gomlin/issue-<id>` from the target branch. The developer and reviewer have separate sessions in the same ticket checkout. Each receives the admitted issue in its prompt and can read its title and description from `.git/gomlin-ticket.json` in that checkout. Gomlin writes this file in Git’s metadata directory so it stays out of commits. After development the server publishes the working branch and opens or adopts its merge request. Before marking the candidate ready, it runs the project's verification command against that commit. A configured CI stage also waits for a successful pipeline for that same commit.
 
-Tickets [reserve their configured capacity through questions](../decisions/workflow/0005-capacity-and-recovery.md). The dashboard reports the current stage and measured context for a connected session. **E** opens attention items. **F2** opens them while editing and preserves the text. An agent question appears on its provider issue. Reply in the TUI, or add a comment and apply `ai-continue`. The server resumes the saved stage. A server restart reuses the SQLite record and existing checkout. During shutdown, the server saves an active turn’s session, any recorded failure, and consumption of its repair trigger together. The server saves a newly queued repair’s trigger with its destination stage. If shutdown interrupts that write, the saved stage starts a fresh ACP session after restart.
+Tickets reserve their configured capacity while waiting for answers. The dashboard reports the current stage and measured context for a connected session. **E** opens attention items. **F2** opens them while editing and preserves the text. An agent question appears on its provider issue. Reply in the TUI, or add a comment and apply `ai-continue`. The server resumes the saved stage. A server restart reuses the SQLite record and existing checkout. During shutdown, the server saves an active turn’s session, any recorded failure, and consumption of its repair trigger together. The server saves a newly queued repair’s trigger with its destination stage. If shutdown interrupts that write, the saved stage starts a fresh ACP session after restart.
 
 For a split plan, each child has its own branch, MR, verification and configured review. Child MRs target the shared parent branch. A merge dependency waits for the actual merge. Once the children have merged, the parent MR is checked and offered for manual merge. For the default branch, its description includes a closing reference. A GitLab project with automatic issue closing enabled closes the parent on merge. For a non-default target, close the parent manually. An operator can request changes on a ready ticket using **R**, or add feedback to the issue and apply `ai-changes-requested`.
 
@@ -16,15 +16,15 @@ A missing issue with an open linked MR stays in **Overview** as **Blocked**. The
 
 An open issue with a missing linked MR stays in **Overview** as **Merge request unavailable**. The server releases its reserved runner slot and pauses workflow actions. If the MR returns open with the expected branches, the operator can request changes to resume work. Timeouts, server errors and explicit access denials on a required lookup preserve the recorded state for retry on a later poll.
 
-A terminal ticket clears its attention item and keeps its repair count, saved sessions, token usage and costs. An active turn saves its session before the ticket enters History. The server skips pending pushes, handoffs and repairs after confirming the terminal outcome. See [external outcome reconciliation](../decisions/workflow/0010-external-outcomes.md).
+A terminal ticket clears its attention item and keeps its repair count, saved sessions, token usage and costs. An active turn saves its session before the ticket enters History. The server skips pending pushes, handoffs and repairs after confirming the terminal outcome.
 
 The saved session ledger records workflow decisions and failure messages on the sessions that produced them. When bounded recovery or an operator change request queues a repair, the server retains the trigger until the repair session can record it. The server also retains the provider's merge request URL for the ticket dialog.
 
-An ACP turn that returns `cancelled` pauses the ticket immediately. Starting a session can also fail before any turn runs. These interruptions release capacity and use zero additional repair rounds. When a cancelled turn included a declined tool permission, the detail identifies the tool category. Use **R** to supply revised instructions after resolving the blocker. [Operator interruptions](../decisions/workflow/0008-interrupted-turns.md) explains the recovery decision.
+An ACP turn that returns `cancelled` pauses the ticket immediately. Starting a session can also fail before any turn runs. These interruptions release capacity and use zero additional repair rounds. When a cancelled turn included a declined tool permission, the detail identifies the tool category. Use **R** to supply revised instructions after resolving the blocker.
 
 A verification, CI or other repairable agent failure enters bounded repair. A configured `policy.lead` can route it to a workflow role. Without a lead it routes to the declared developer. Exhausting the budget blocks that ticket and releases capacity. From the blocked ticket's details, **R** provides new instructions and authorizes another repair budget. An expired adapter login is held separately and retried on subsequent scans.
 
-See [drafts and publication](../decisions/workflow/0003-provider-drafts.md) and [candidate verification and merging](../decisions/workflow/0004-policy-and-verification.md).
+Use the [ticket editor](tui.md) to create and reopen drafts.
 
 A developer or reviewer can send progress messages while working. Gomlin reads the
 workflow decision from the last root assistant message. A missing or malformed
@@ -52,7 +52,7 @@ When a check has a duplicate ID, an ID that is no longer open, an invalid status
 
 For a block caused by an unknown citation, an existing finding ID or an invalid finding check, including blocks saved before correction was available, use **Retry review** in the dashboard. Gomlin checks that the saved checkout and the open merge request still match the recorded candidate, then queues the reviewer at the saved stage. The retry preserves the repair count, review checkpoint and session history. If an adapter login expires while the reviewer retry runs, Gomlin holds the retry and resumes it on a later scan once authentication succeeds. If Gomlin cannot confirm the candidate, it reports the reason and leaves the ticket blocked.
 
-Tickets with legacy free-form feedback establish a structured record at their next scheduled review. A blocker on a legacy ticket without numbered criteria needs regression evidence unless it cites a numbered operator criterion. Upgrade alone leaves blocked tickets, feedback, history and the repair count intact. See [review checkpoints](../decisions/workflow/0011-review-checkpoints.md).
+Tickets with legacy free-form feedback establish a structured record at their next scheduled review. A blocker on a legacy ticket without numbered criteria needs regression evidence unless it cites a numbered operator criterion. Upgrade alone leaves blocked tickets, feedback, history and the repair count intact.
 
 ## Merge request readiness
 

@@ -10,4 +10,4 @@
 
 **Consequences** Connectors must support idempotent application after an uncertain write. A manual job stops at its batch limit or first failure and resumes on explicit invocation. Coding stages retain their Git checkout, candidate verification and manual merge.
 
-[Configuration](../../reference/configuration.md) · [Manual workers](../../features/workers.md)
+[Configuration](../../../public/reference/configuration.md) · [Manual workers](../../../public/features/workers.md)

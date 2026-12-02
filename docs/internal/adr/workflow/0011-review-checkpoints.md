@@ -10,4 +10,4 @@
 
 **Consequences** Reviewers and repair developers return structured entries with their final work decision. The first scheduled review for a legacy ticket establishes the checkpoint using its free-form feedback. Existing blocked tickets retain their state across upgrade.
 
-[Issue workflow](../../features/issues.md) · [Candidate verification](0004-policy-and-verification.md)
+[Issue workflow](../../../public/features/issues.md) · [Candidate verification](0004-policy-and-verification.md)

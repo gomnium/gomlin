@@ -10,4 +10,4 @@
 
 **Consequences** Each implementation must support the operations it advertises and preserve issue identity and unrelated labels. Adding another provider requires an adapter, configuration and startup wiring, Git credentials and contract tests. A future provider without merge requests would need a decision about how to supply that capability.
 
-[Provider contract](../../features/providers.md)
+[Provider contract](../../../public/features/providers.md)

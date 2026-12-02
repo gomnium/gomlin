@@ -11,7 +11,7 @@ Gomlin runs agent workflows against issues in enrolled Git repositories. Choose 
 | How do I save, reopen or close a draft? | [Dashboard and ticket editor](features/tui.md) |
 | How do I build another client? | [HTTP API](reference/api.md) |
 | Where would another issue provider fit? | [Provider contract](features/providers.md) |
-| Which package owns this behavior and why? | [Architecture](architecture.md) and [decision records](decisions/index.md) |
+| Which package owns this behavior? | [Architecture](architecture.md) |
 | How do I verify a change or build this site? | [Development and testing](development/testing.md) |
 
 [Manual worker tasks and Paperless](features/workers.md) · [Server and project configuration](reference/configuration.md)

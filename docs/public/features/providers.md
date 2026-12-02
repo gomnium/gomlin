@@ -24,7 +24,7 @@ whether the issue was reopened since its linked MR merged. GitLab checks its
 against the MR's merge timestamp, recognizing both `opened` and `reopened`
 events.
 
-See [the provider decision](../decisions/providers/0002-provider-contract.md) and [workflow](issues.md).
+See the [issue workflow](issues.md) for verification and merge behavior.
 
 
 Cross-project dependency references resolve inside the ticket’s configured account. Identically named projects on another connection cannot satisfy a dependency.

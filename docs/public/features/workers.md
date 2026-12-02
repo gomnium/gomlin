@@ -87,4 +87,4 @@ Use an operator-installed executable. A connector runs as the service account an
 
 A nonzero exit stops the batch. An optional stdout object `{"error":"short operator-facing message"}` provides a diagnostic. Add `"rejected":true` only when validation failed before any external write. Keep secrets and document text out of diagnostics. Project JSON can select preconfigured roles and skills. Register all connector executables and credential paths in the server configuration.
 
-[Paperless REST API](https://docs.paperless-ngx.com/api/) · [Worker workspace decision](../decisions/runtime/0007-manual-workers-and-skills.md)
+[Paperless REST API](https://docs.paperless-ngx.com/api/)

@@ -10,4 +10,4 @@
 
 **Consequences** History retains the original run, sessions, usage, costs and repair count. A worker saves the active turn before the terminal transition and skips follow-up work. A failed lookup leaves the current state for a later poll.
 
-[Issue workflow](../../features/issues.md) · [Dashboard](../../features/tui.md)
+[Issue workflow](../../../public/features/issues.md) · [Dashboard](../../../public/features/tui.md)

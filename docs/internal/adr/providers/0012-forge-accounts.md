@@ -10,4 +10,4 @@
 
 **Consequences** Back up the registry along with the SQLite database. Changes to account definitions require a restart. Credential files remain server-owned. A scan failure can temporarily remove that account's projects from discovery and routing. Other healthy accounts can continue processing their tickets.
 
-[Provider contract](../../features/providers.md) and [account configuration](../../reference/configuration.md#connecting-more-accounts).
+[Provider contract](../../../public/features/providers.md) and [account configuration](../../../public/reference/configuration.md#connecting-more-accounts).

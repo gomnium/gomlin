@@ -10,4 +10,4 @@
 
 **Consequences** Policy changes apply on subsequent admissions. Updating a candidate requires fresh verification. Failed checks can consume the configured repair budget. Exhausting it blocks that ticket and releases capacity for other work.
 
-[Configuration](../../reference/configuration.md) · [Issue workflow](../../features/issues.md)
+[Configuration](../../../public/reference/configuration.md) · [Issue workflow](../../../public/features/issues.md)

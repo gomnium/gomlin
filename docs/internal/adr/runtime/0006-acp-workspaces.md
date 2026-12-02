@@ -10,4 +10,4 @@
 
 **Consequences** Repository instructions and detailed documentation are available in the checkout. Automatic reading of repository instructions is adapter-specific. Configured role skills are supplied by Gomlin. A change to this boundary affects the server, the ACP integration and the agent documentation.
 
-[Agent sessions and skills](../../features/acp.md)
+[Agent sessions and skills](../../../public/features/acp.md)

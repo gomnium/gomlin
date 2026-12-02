@@ -63,7 +63,7 @@ Add an entry per group or organization. Multiple accounts may share an instance 
 
 Restart the server after changing connections. Each scan reads the default branch and enrolls repositories with an enabled `.gomlin.json`. GitHub discovery selects writable organization repositories. GitLab discovery includes eligible subgroups. The dashboard project picker shows the account name and repository path, both searchable. A failed account scan surfaces in server status while healthy accounts continue. Live token rotation should retain the same bot identity for publication recovery.
 
-When first upgrading an existing state directory, retain the original `gitlab` block so its project IDs keep their history. Back up `forge-instances.json` with `runs.db`, checkouts and publication journals. See [account and project identity](../decisions/providers/0012-forge-accounts.md).
+When first upgrading an existing state directory, retain the original `gitlab` block so its project IDs keep their history. Back up `forge-instances.json` with `runs.db`, checkouts and publication journals.
 
 ### Developer access
 
