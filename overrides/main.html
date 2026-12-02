@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block site_nav %}
+  {% if config.extra.products %}{% include "partials/project-navigation.html" %}{% endif %}
+  {{ super() }}
+{% endblock %}
+
+{% block content %}
+  {{ super() }}
+  {% if page.edit_url %}{% include "partials/contribute.html" %}{% endif %}
+{% endblock %}

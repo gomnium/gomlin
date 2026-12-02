@@ -1,0 +1,190 @@
+.md-main__inner.md-grid { display: block; max-width: none; width: 100%; margin: 0; }
+.landing {
+  width: 100%;
+  position: relative;
+  isolation: isolate;
+  --ink: var(--day-text);
+  --cta: var(--day-button);
+  --cta-ink: var(--day-button-text);
+  --shade: var(--day-shade);
+  display: grid;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  color: var(--ink);
+  background-color: #08343d;
+}
+[data-md-color-scheme="slate"] .landing {
+  --ink: var(--night-text);
+  --cta: var(--night-button);
+  --cta-ink: var(--night-button-text);
+  --shade: var(--night-shade);
+}
+.landing-art, .landing::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+}
+.landing-art { object-fit: cover; object-position: 67% center; }
+.landing::before {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(90deg, var(--shade), transparent 70%);
+}
+.landing-art-night, [data-md-color-scheme="slate"] .landing-art-day { display: none; }
+[data-md-color-scheme="slate"] .landing-art-night { display: block; }
+.landing-inner { width: 100%; padding: 3rem 1.2rem; }
+.landing h1 { font: 500 clamp(3rem, 7vw, 5.2rem)/1 Georgia, serif; letter-spacing: -.045em; margin: 0; }
+.landing-description {
+  max-width: 33ch;
+  margin: .85rem 0 0;
+  font-size: clamp(1.02rem, 1.8vw, 1.36rem);
+  line-height: 1.4;
+}
+.landing-copy {
+  display: grid;
+  max-width: 40ch;
+  margin: 1rem 0 0;
+  padding-inline-start: .55rem;
+  border-inline-start: 2px solid var(--cta);
+  color: var(--cta);
+  font: .76rem/1.55 ui-monospace, monospace;
+}
+.landing-copy span { grid-area: 1 / 1; }
+.landing-measure { visibility: hidden; }
+.landing-measure::after { content: "_"; }
+.landing-typed::after { content: "_"; animation: landing-blink 1s step-end infinite; }
+@keyframes landing-blink { 50% { opacity: 0; } }
+.landing-actions { margin-top: 1.2rem; display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; font-size: .8rem; }
+.landing-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .55rem .9rem;
+  border: 1px solid var(--cta);
+  border-radius: .25rem;
+  line-height: 1.25;
+}
+.landing-guide { background: var(--cta); color: var(--cta-ink); }
+.landing-repo { color: var(--ink); }
+.landing-repo svg { width: 1em; height: 1em; fill: currentColor; }
+.landing-repo:hover { background: rgb(255 255 255 / 10%); }
+@media (max-width: 44rem) {
+  .landing {
+    align-items: start;
+  }
+  .landing-art { object-position: 72% center; }
+  .landing::before {
+    background: linear-gradient(to bottom, rgb(2 32 40 / 82%) 8%, rgb(2 32 40 / 72%) 36%, transparent 68%);
+  }
+  .landing-inner { padding-top: 5.5rem; }
+}
+
+.landing-docs { color: var(--md-default-fg-color); background: var(--md-default-bg-color); }
+.landing-inner, .landing-docs-inner {
+  max-width: 1440px;
+  padding-inline: clamp(1rem, 4vw, 64px);
+}
+.landing-docs-inner { padding-block: 2.35rem 2.7rem; }
+.landing-docs h2, .landing-roadmap h2 {
+  margin: 0 0 .8rem;
+  font: 500 clamp(1.6rem, 2.4vw, 2rem)/1.15 Georgia, serif;
+}
+.landing-topics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.4rem;
+  padding: 0;
+  margin: 1.2rem 0 0;
+  list-style: none;
+}
+.landing-topics li { border-top: 1px solid var(--md-default-fg-color--lighter); }
+.landing-docs-link { display: inline-block; padding: .65rem 0 .2rem; font-size: .85rem; font-weight: 600; }
+.landing-docs-link:hover { text-decoration: underline; text-underline-offset: .2em; }
+.landing-topics p { margin: .15rem 0 0; font-size: .76rem; line-height: 1.55; }
+.landing-version {
+  position: absolute;
+  right: clamp(1rem, 4vw, 3rem);
+  bottom: 1rem;
+  border: 1px solid #82aaa9;
+  border-radius: .4rem;
+  background: #092f37f2;
+  color: #fff3de;
+  font-size: .72rem;
+}
+.landing-version summary { cursor: pointer; padding: .53rem .75rem; }
+.landing-version summary span { color: #c6d9d8; }
+.landing-version strong { margin-inline: .35rem; }
+.landing-version code { color: #a1e4dd; }
+.landing-version a { display: block; border-top: 1px solid #54787a; padding: .53rem .75rem; }
+.landing-version a:hover { text-decoration: underline; }
+@media (max-width: 40rem) {
+  .landing-topics { grid-template-columns: 1fr; gap: .9rem; }
+  .landing-inner { padding-bottom: 5rem; }
+}
+
+.landing-roadmap .landing-docs-inner { padding-top: .65rem; }
+.roadmap-intro { margin: 0; color: var(--md-default-fg-color--light); font-size: .8rem; }
+.roadmap-route {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  row-gap: 1.2rem;
+  padding: 0;
+  margin: 1.15rem 0 0;
+  list-style: none;
+}
+.roadmap-route li { position: relative; }
+.roadmap-track { position: relative; display: block; height: 3.1rem; }
+.roadmap-track svg { display: block; width: 100%; height: 100%; }
+.roadmap-track path {
+  fill: none;
+  stroke: var(--md-typeset-a-color);
+  stroke-opacity: .65;
+  stroke-width: 1.4;
+  vector-effect: non-scaling-stroke;
+}
+.roadmap-track::after {
+  content: "";
+  position: absolute;
+  left: 16%;
+  top: 25%;
+  transform: translate(-50%, -50%);
+  width: .5rem;
+  height: .5rem;
+  border: 2px solid var(--md-default-bg-color);
+  border-radius: 50%;
+  background: var(--md-typeset-a-color);
+  box-shadow: 0 0 0 1px var(--md-typeset-a-color);
+}
+.roadmap-route li:nth-child(even) .roadmap-track { transform: scaleY(-1); }
+.roadmap-track .route-tall { display: none; }
+.roadmap-note { padding: .2rem 6% .4rem 16%; }
+.roadmap-note time { color: var(--md-typeset-a-color); font: .68rem/1.5 ui-monospace, monospace; }
+.roadmap-note h3 { margin: .32rem 0; font-size: 1rem; font-weight: 600; }
+.roadmap-note p { margin: 0; font-size: .76rem; line-height: 1.6; }
+@media (max-width: 42rem) {
+  .roadmap-route { grid-template-columns: 1fr; gap: 0; }
+  .roadmap-track { position: absolute; inset: 0 auto 0 0; width: 1.8rem; height: auto; }
+  .roadmap-track::after { left: 30%; top: 16%; }
+  .roadmap-track .route-wide { display: none; }
+  .roadmap-track .route-tall { display: block; }
+  .roadmap-route li:nth-child(even) .roadmap-track { transform: scaleX(-1); }
+  .roadmap-note { padding: .35rem 0 .95rem 2.5rem; }
+}
+
+@media (orientation: portrait) and (max-width: 64rem) {
+  .landing { align-items: start; }
+  .landing-inner { padding-top: clamp(5.1rem, 15svh, 9rem); }
+  .landing-art { object-position: 84% center; }
+}
+@media (max-height: 32rem) and (orientation: landscape) {
+  .landing-inner { padding-block: 4rem 3.5rem; }
+}
+@media (pointer: coarse), (max-width: 48rem) {
+  .landing-version summary, .landing-version a, .landing-actions a {
+    align-content: center;
+    min-height: 44px;
+  }
+}

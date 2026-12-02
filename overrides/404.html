@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="{{ config.theme.language | default('en', true) }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Page not found · {{ config.site_name | e }}</title>
+  <base href="{{ (config.site_url or '/') | e }}">
+  <script>
+    // Pages serves this file at the requested URL, which may be several levels deep.
+    // An alias on another hostname serves the same artifact from the domain root.
+    const siteBase = document.querySelector("base");
+    if (new URL(siteBase.href).hostname !== location.hostname) {
+      siteBase.href = "/";
+    }
+  </script>
+  <link rel="icon" href="{{ config.theme.favicon | e }}">
+  <link rel="stylesheet" href="assets/stylesheets/error.css">
+</head>
+<body>
+  <main aria-labelledby="error-title">
+    <a class="brand" href="./"><img src="{{ config.theme.favicon | e }}" width="32" height="32" alt=""> {{ config.site_name | e }}</a>
+    <p class="code">404</p>
+    <h1 id="error-title">Page not found</h1>
+    <p>The address may have changed. Start from the home page or open the documentation.</p>
+    <nav aria-label="Find your way">
+      <a class="primary" href="./">Back to home</a>
+      <a href="{{ (config.extra.landing.guide or './') | e }}">Read the docs</a>
+    </nav>
+  </main>
+</body>
+</html>

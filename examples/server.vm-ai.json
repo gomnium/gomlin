@@ -1,0 +1,123 @@
+{
+  "listen": "127.0.0.1:8791",
+  "state_dir": "/home/aiagent/.local/state/gomlin-v2",
+  "api_token_file": "/home/aiagent/.config/gomlin-v2/operator.token",
+  "gitlab": {
+    "url": "https://gitlab.infra.lab.willdoitlater.com",
+    "group": "gomnium",
+    "token_file": "/home/aiagent/.config/gomlin/gitlab-bot.token"
+  },
+  "poll_seconds": 15,
+  "max_tickets": 2,
+  "max_runners": 2,
+  "developer_access": {
+    "codex": {
+      "network": true,
+      "read_issues": true,
+      "git_mirrors": [
+        {
+          "source": "https://github.com/gomnium/gomnium",
+          "project": "gomnium/gomnium"
+        }
+      ]
+    }
+  },
+  "profiles": {
+    "codex": {
+      "provider": "openai",
+      "command": [
+        "/home/aiagent/.local/share/gomlin-acp-64/runtime/node_modules/.bin/node",
+        "/home/aiagent/.local/share/gomlin-acp-64/node_modules/.bin/codex-acp"
+      ],
+      "context_warning_tokens": 140000
+    }
+  },
+  "skills": {
+    "grill-me": {
+      "path": "/home/aiagent/.agents/skills/grill-me/SKILL.md"
+    },
+    "to-tickets": {
+      "path": "/home/aiagent/.agents/skills/to-tickets/SKILL.md"
+    },
+    "implement": {
+      "path": "/home/aiagent/.agents/skills/implement/SKILL.md"
+    },
+    "code-review": {
+      "path": "/home/aiagent/.agents/skills/code-review/SKILL.md"
+    }
+  },
+  "policy": {
+    "planner": "john",
+    "workflow": [
+      "developer",
+      "reviewer",
+      "ci"
+    ],
+    "roles": {
+      "developer": {
+        "kind": "developer",
+        "agent": "codex",
+        "model": "gpt-6.2-sol",
+        "skills": [
+          "implement",
+          "shared/development/smoke-test"
+        ]
+      },
+      "reviewer": {
+        "kind": "reviewer",
+        "agent": "codex",
+        "model": "gpt-6.2-astra",
+        "skills": [
+          "code-review"
+        ]
+      },
+      "john": {
+        "kind": "planner",
+        "agent": "codex",
+        "model": "gpt-6.2-sol",
+        "skills_by_task": {
+          "clarify_ticket": [
+            "grill-me"
+          ],
+          "draft_tickets": [
+            "to-tickets"
+          ],
+          "choose_repair_role": []
+        }
+      },
+      "archivist": {
+        "kind": "worker",
+        "agent": "codex",
+        "model": "gpt-6.2-sol",
+        "skills": []
+      }
+    },
+    "max_tickets": 1,
+    "max_runners": 1,
+    "repair_limit": 2,
+    "lead": "john"
+  },
+  "skill_sources": {
+    "shared": {
+      "repository": "ssh://git@gitlab.infra.lab.willdoitlater.com:2222/gomnium/skills.git",
+      "ref": "main"
+    }
+  },
+  "worker_tasks": {
+    "tag_documents": {
+      "workflow": [
+        "archivist"
+      ],
+      "instruction": "Read the OCR text. Apply the configured classification rules. Return only JSON with add_tags containing relevant IDs from available_tags. Return an empty array if none apply.",
+      "connector": [
+        "/usr/bin/python3",
+        "/home/aiagent/.local/share/gomlin/paperless_tags.py",
+        "--url",
+        "https://paperless.example.invalid",
+        "--token-file",
+        "/home/aiagent/.config/gomlin/paperless.token"
+      ],
+      "batch_size": 10
+    }
+  }
+}

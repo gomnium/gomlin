@@ -1,0 +1,24 @@
+<header class="landing-header" data-md-component="header"{% if config.extra.landing.header_overlay %} data-overlay{% endif %}>
+  <nav class="landing-nav" aria-label="Main navigation">
+    <a class="landing-brand" href="{{ nav.homepage.url | url }}">
+      {% if config.extra.landing.header_terminal %}
+        <span class="landing-brand-terminal" aria-hidden="true">&gt;_</span>
+      {% else %}
+        {% include "partials/logo.html" %}
+      {% endif %}
+      <span>{{ config.extra.landing.header_name or config.site_name }}</span>
+    </a>
+    <details class="landing-menu">
+      <summary>Docs</summary>
+      <ul>
+        {% for item in nav.items if item.url and not item.is_homepage %}
+          <li><a href="{{ item.url | url }}">{{ item.title }}</a></li>
+        {% endfor %}
+      </ul>
+    </details>
+    {% if config.repo_url %}
+      <a class="landing-source" href="{{ config.repo_url }}">{{ config.repo_name }} <span aria-hidden="true">↗</span></a>
+    {% endif %}
+    {% include "partials/landing-controls.html" %}
+  </nav>
+</header>

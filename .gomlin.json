@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "enabled": true,
+  "conventional_mr_titles": true,
+  "verify_command": "make fmt-check vet build",
+  "ready_label": "ai-ready"
+}

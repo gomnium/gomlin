@@ -1,0 +1,74 @@
+{
+  "listen": "127.0.0.1:8791",
+  "state_dir": "/home/aiagent/.local/state/gomlin-v2",
+  "api_token_file": "/home/aiagent/.config/gomlin-v2/operator.token",
+  "gitlab": {
+    "url": "https://gitlab.infra.lab.willdoitlater.com",
+    "group": "gomnium",
+    "token_file": "/home/aiagent/.config/gomlin-v2/gitlab.token"
+  },
+  "poll_seconds": 15,
+  "max_tickets": 2,
+  "max_runners": 2,
+  "profiles": {
+    "codex": {
+      "provider": "openai",
+      "command": [
+        "codex-acp"
+      ],
+      "context_warning_tokens": 140000
+    }
+  },
+  "skills": {
+    "grill-me": {
+      "path": "/home/aiagent/.agents/skills/grill-me/SKILL.md"
+    },
+    "to-tickets": {
+      "path": "/home/aiagent/.agents/skills/to-tickets/SKILL.md"
+    },
+    "implement": {
+      "path": "/home/aiagent/.agents/skills/implement/SKILL.md"
+    },
+    "code-review": {
+      "path": "/home/aiagent/.agents/skills/code-review/SKILL.md"
+    }
+  },
+  "policy": {
+    "planner": "planner",
+    "workflow": [
+      "developer",
+      "reviewer",
+      "ci"
+    ],
+    "roles": {
+      "planner": {
+        "kind": "planner",
+        "agent": "codex",
+        "model": "gpt-6.2-sol",
+        "skills": [
+          "grill-me",
+          "to-tickets"
+        ]
+      },
+      "developer": {
+        "kind": "developer",
+        "agent": "codex",
+        "model": "gpt-6.2-sol",
+        "skills": [
+          "implement"
+        ]
+      },
+      "reviewer": {
+        "kind": "reviewer",
+        "agent": "codex",
+        "model": "gpt-6.2-astra",
+        "skills": [
+          "code-review"
+        ]
+      }
+    },
+    "max_tickets": 1,
+    "max_runners": 1,
+    "repair_limit": 2
+  }
+}

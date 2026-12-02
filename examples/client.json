@@ -1,0 +1,14 @@
+{
+  "theme": {
+    "background": "#14191F",
+    "primary": "#D8DCDF",
+    "accent": "#68DCD9",
+    "muted": "#859097",
+    "footer_background": "#68DCD9",
+    "footer_text": "#10262A",
+    "backdrop": "#606970",
+    "success": "#008000",
+    "warning": "#FFB454",
+    "error": "#FF807B"
+  }
+}

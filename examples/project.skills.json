@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "enabled": true,
+  "verify_command": "make verify",
+  "role_overrides": {
+    "developer": {
+      "skills": [
+        "implement",
+        "shared/development/smoke-test"
+      ]
+    }
+  }
+}

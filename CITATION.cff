@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: Gomlin
+message: "Please use this information to cite Gomlin in your work."
+type: software
+authors:
+  - name: Gomnium Project Team
+repository-code: "https://github.com/gomnium/gomlin"
+url: "https://gomlin.gomnium.dev"
+abstract: >-
+  Gomlin coordinates AI coding agents to turn GitLab issues into reviewed
+  merge requests. Teams choose an agent for each role, from planning and
+  implementation to review. The server manages Git checkouts and verification,
+  while the terminal dashboard lets developers follow a run, answer agent
+  questions, and decide when to merge.
+keywords:
+  - AI agents
+  - GitLab
+  - code review
+  - workflow orchestration
+license: MIT
