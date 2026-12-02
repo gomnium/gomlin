@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"os"
 	"path/filepath"
+	"runtime"
 	"testing"
 )
 
@@ -26,7 +27,7 @@ func TestFailedJournalUpdatePreservesPreviousSnapshot(t *testing.T) {
 		t.Fatalf("lost last complete snapshot: %s", b)
 	}
 	fi, err := os.Stat(path)
-	if err != nil || fi.Mode().Perm() != 0600 {
+	if err != nil || runtime.GOOS != "windows" && fi.Mode().Perm() != 0600 {
 		t.Fatalf("journal permissions: %v %v", fi, err)
 	}
 }
