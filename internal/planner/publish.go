@@ -1,5 +1,3 @@
-//go:build unix
-
 package planner
 
 import (
@@ -11,9 +9,9 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
-	"syscall"
 
 	"github.com/gomnium/gomlin/internal/domain"
+	"github.com/gomnium/gomlin/internal/filelock"
 	"github.com/gomnium/gomlin/internal/state"
 )
 
@@ -80,7 +78,7 @@ func Publish(ctx context.Context, dir, author string, approved *Publication, tra
 		return Ref{}, err
 	}
 	defer lock.Close()
-	if err = syscall.Flock(int(lock.Fd()), syscall.LOCK_EX|syscall.LOCK_NB); err != nil {
+	if err = filelock.Try(lock); err != nil {
 		return Ref{}, errors.New("another dashboard is publishing tickets for this project")
 	}
 	if data, err := os.ReadFile(filepath.Join(dir, "published-"+approved.ID+".json")); err == nil {
