@@ -59,7 +59,7 @@ jobs:
           - target: linux-amd64
             runner: ubuntu-22.04
           - target: darwin-arm64
-            runner: macos-15
+            runner: macos-26
           - target: windows-amd64
             runner: windows-2022
     runs-on: ${{ matrix.runner }}
@@ -74,6 +74,12 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
+      - name: Target macOS 15 and later
+        if: runner.os == 'macOS'
+        run: |
+          echo 'MACOSX_DEPLOYMENT_TARGET=15.0' >> "$GITHUB_ENV"
+          echo 'CGO_CFLAGS=-O2 -g -mmacosx-version-min=15.0' >> "$GITHUB_ENV"
+          echo 'CGO_LDFLAGS=-O2 -g -mmacosx-version-min=15.0' >> "$GITHUB_ENV"
       - name: Build and smoke-test the native client and server
         shell: bash
         env:
