@@ -39,19 +39,35 @@ type ClientConfig struct {
 	Connection client.Connection
 }
 
+func defaultClientConfigPath() (string, error) {
+	current := ""
+	nativeDir, nativeErr := os.UserConfigDir()
+	if nativeErr == nil {
+		current = filepath.Join(nativeDir, "gomlin", "client.json")
+		if _, err := os.Stat(current); !os.IsNotExist(err) {
+			return current, err
+		}
+	}
+	legacyDir := os.Getenv("XDG_CONFIG_HOME")
+	if legacyDir == "" {
+		home, err := os.UserHomeDir()
+		if err != nil {
+			return current, nativeErr
+		}
+		legacyDir = filepath.Join(home, ".config")
+	}
+	return filepath.Join(legacyDir, "gomlin-v2", "client.json"), nil
+}
+
 // An explicit path must exist. With no override, the standard client file is optional.
 func LoadClientConfig(path string) (ClientConfig, error) {
 	optional := path == ""
 	if optional {
-		dir := os.Getenv("XDG_CONFIG_HOME")
-		if dir == "" {
-			home, err := os.UserHomeDir()
-			if err != nil {
-				return ClientConfig{}, err
-			}
-			dir = filepath.Join(home, ".config")
+		var err error
+		path, err = defaultClientConfigPath()
+		if err != nil {
+			return ClientConfig{}, err
 		}
-		path = filepath.Join(dir, "gomlin-v2", "client.json")
 	}
 	src, err := koanf.New(koanf.Options{
 		Files: []koanf.File{{Path: path, Format: "json", Optional: optional, MaxBytes: 64 << 10}},

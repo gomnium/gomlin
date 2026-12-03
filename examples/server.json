@@ -1,11 +1,11 @@
 {
   "listen": "127.0.0.1:8791",
-  "state_dir": "/home/aiagent/.local/state/gomlin-v2",
-  "api_token_file": "/home/aiagent/.config/gomlin-v2/operator.token",
+  "state_dir": "/var/lib/gomlin",
+  "api_token_file": "/etc/gomlin/operator.token",
   "gitlab": {
-    "url": "https://gitlab.infra.lab.willdoitlater.com",
+    "url": "https://gitlab.example.com",
     "group": "gomnium",
-    "token_file": "/home/aiagent/.config/gomlin-v2/gitlab.token"
+    "token_file": "/etc/gomlin/gitlab.token"
   },
   "poll_seconds": 15,
   "max_tickets": 2,
@@ -21,16 +21,16 @@
   },
   "skills": {
     "grill-me": {
-      "path": "/home/aiagent/.agents/skills/grill-me/SKILL.md"
+      "path": "/etc/gomlin/skills/grill-me/SKILL.md"
     },
     "to-tickets": {
-      "path": "/home/aiagent/.agents/skills/to-tickets/SKILL.md"
+      "path": "/etc/gomlin/skills/to-tickets/SKILL.md"
     },
     "implement": {
-      "path": "/home/aiagent/.agents/skills/implement/SKILL.md"
+      "path": "/etc/gomlin/skills/implement/SKILL.md"
     },
     "code-review": {
-      "path": "/home/aiagent/.agents/skills/code-review/SKILL.md"
+      "path": "/etc/gomlin/skills/code-review/SKILL.md"
     }
   },
   "policy": {

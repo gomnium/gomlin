@@ -872,7 +872,7 @@ func (e *Engine) check(ctx context.Context, r *model.Run, s Snapshot, base strin
 		return false, errors.New("checkout HEAD does not match the proposed commit")
 	}
 	if r.Base != head || r.VerifiedTarget == nil || *r.VerifiedTarget != base {
-		if _, err = command(ctx, dir, "/bin/sh", "-c", s.Policy.Verify); err != nil {
+		if _, err = verifyCommand(ctx, dir, s.Policy.Verify); err != nil {
 			return false, fmt.Errorf("verify_command failed: %w", err)
 		}
 		dirty, x := command(ctx, dir, "git", "status", "--porcelain")

@@ -10,8 +10,6 @@ import (
 	"os/exec"
 	"path/filepath"
 	"strings"
-	"syscall"
-	"time"
 )
 
 type logTail struct{ b []byte }
@@ -47,24 +45,13 @@ func command(ctx context.Context, dir string, args ...string) (string, error) {
 	if g, ok := ctx.Value(gitAccessKey{}).(gitAccess); ok && len(args) > 1 && args[0] == "git" && (args[1] == "clone" || args[1] == "fetch" || args[1] == "push") {
 		helper := `!f() { if test "$1" = get; then printf 'username=oauth2\npassword='; cat "$GOMLIN_GIT_TOKEN_FILE"; printf '\n'; fi; }; f`
 		args = append([]string{"git", "-c", "credential.helper=", "-c", "credential.useHttpPath=true", "-c", "http.followRedirects=false", "-c", "credential." + g.URL + ".helper=" + helper}, args[1:]...)
-		env = append(env, "GOMLIN_GIT_TOKEN_FILE="+g.File)
+		env = append(env, "GOMLIN_GIT_TOKEN_FILE="+filepath.ToSlash(g.File))
 	}
 	cmd := exec.CommandContext(ctx, args[0], args[1:]...)
 	cmd.Dir = dir
 	cmd.Env = env
-	cmd.SysProcAttr = &syscall.SysProcAttr{Setpgid: true}
-	cmd.Cancel = func() error {
-		e := syscall.Kill(-cmd.Process.Pid, syscall.SIGKILL)
-		if errors.Is(e, syscall.ESRCH) {
-			return os.ErrProcessDone
-		}
-		return e
-	}
-	cmd.WaitDelay = 2 * time.Second
 	var log logTail
-	cmd.Stdout = &log
-	cmd.Stderr = &log
-	e := cmd.Run()
+	e := runCommand(ctx, cmd, &log)
 	output := string(bytes.TrimSpace(log.b))
 	if e != nil {
 		return output, fmt.Errorf("%s: %w\n%s", args[0], e, output)

@@ -15,9 +15,9 @@ import (
 // The adapter lists profiles at startup, before merging CODEX_CONFIG into
 // its thread configuration. Keep its native account and managed policy.
 func CodexNetwork(ctx context.Context, launchDir, cacheDir string, command, privateModules, secrets []string) (string, []string, error) {
-	codex, err := exec.LookPath("codex")
+	codex, err := exec.LookPath(codexBinary)
 	if err != nil || !filepath.IsAbs(codex) {
-		return "", nil, fmt.Errorf("developer network access requires codex on the service user's absolute PATH")
+		return "", nil, fmt.Errorf("developer network access requires %s on the service user's absolute PATH", codexBinary)
 	}
 	fs := map[string]string{":root": "deny", ":minimal": "read"}
 	grant := func(path, mode string) {
@@ -45,14 +45,14 @@ func CodexNetwork(ctx context.Context, launchDir, cacheDir string, command, priv
 	var env []string
 	if goBin, err := exec.LookPath("go"); err == nil && filepath.IsAbs(goBin) {
 		cmd := exec.CommandContext(ctx, goBin, "env", "GOROOT")
-		cmd.Dir = "/"
+		cmd.Dir = filepath.VolumeName(launchDir) + string(filepath.Separator)
 		cmd.Env = append(os.Environ(), "GOWORK=off", "GOENV=off", "GOTOOLCHAIN=local")
 		out, err := cmd.Output()
 		if err != nil {
 			return "", nil, fmt.Errorf("locate service Go toolchain: %w", err)
 		}
 		root := strings.TrimSpace(string(out))
-		if !filepath.IsAbs(root) || root == "/" {
+		if !filepath.IsAbs(root) || filepath.Dir(root) == root {
 			return "", nil, fmt.Errorf("invalid GOROOT from service Go toolchain")
 		}
 		if err := os.MkdirAll(cacheDir, 0700); err != nil {
@@ -97,14 +97,11 @@ func CodexNetwork(ctx context.Context, launchDir, cacheDir string, command, priv
 	sort.Strings(rules)
 	profile := `{extends=":workspace",filesystem={` + strings.Join(rules, ",") +
 		`},network={enabled=true,allow_local_binding=true,domains={"*"="allow","127.0.0.1"="allow"}}}`
-	quote := func(s string) string { return "'" + strings.ReplaceAll(s, "'", "'\"'\"'") + "'" }
-	// CODEX_PATH is the adapter's executable hook. Preserve its argv exactly.
-	// The server still speaks ACP exclusively. The launcher owns no credentials.
-	launcher := filepath.Join(launchDir, "codex")
-	script := "#!/bin/sh\nexec " + quote(codex) + " -c " +
-		quote("default_permissions="+tomlString(name)) + " -c " +
-		quote("permissions."+name+"="+profile) + " \"$@\"\n"
-	if err := os.WriteFile(launcher, []byte(script), 0700); err != nil {
+	launcher, err := writeCodexLauncher(launchDir, codex, []string{
+		"-c", "default_permissions=" + tomlString(name),
+		"-c", "permissions." + name + "=" + profile,
+	})
+	if err != nil {
 		return "", nil, err
 	}
 	return name, append(env, "CODEX_PATH="+launcher), nil

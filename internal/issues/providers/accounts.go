@@ -17,6 +17,7 @@ import (
 	"github.com/gomnium/gomlin/internal/issues"
 	"github.com/gomnium/gomlin/internal/issues/providers/github"
 	"github.com/gomnium/gomlin/internal/issues/providers/gitlab"
+	"github.com/gomnium/gomlin/internal/state"
 )
 
 // A project key fits in an exact JSON number across the CLI and web clients.
@@ -86,20 +87,7 @@ func instanceSlots(dir string, all map[string]config.Account) (map[string]int, e
 		byName[name] = slot
 	}
 	if !slices.Equal(original, slots) {
-		data, err := json.Marshal(slots)
-		if err != nil {
-			return nil, err
-		}
-		tmp, err := os.CreateTemp(dir, ".forge-instances-")
-		if err != nil {
-			return nil, err
-		}
-		defer os.Remove(tmp.Name())
-		_, writeErr := tmp.Write(data)
-		if err = errors.Join(writeErr, tmp.Sync(), tmp.Close()); err != nil {
-			return nil, err
-		}
-		if err = os.Rename(tmp.Name(), path); err != nil {
+		if err := state.WriteJSON(path, slots); err != nil {
 			return nil, err
 		}
 	}

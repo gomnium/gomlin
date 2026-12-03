@@ -4,7 +4,7 @@
 
 **Context** An operator can host a server on Windows, macOS or Linux and connect from the same machine or from another operating system. A successful Go cross-build alone cannot establish that the packaged server can open its SQLite database or accept a client connection.
 
-**Decision** Publish an archive for each supported OS and architecture. Every archive contains the native `gomlin` client and `gomlin-server`. The two programs communicate through the same authenticated HTTP API on every platform.
+**Decision** Publish archives for Windows x64, Linux x64 and macOS on Apple Silicon. Every archive contains the native `gomlin` client and `gomlin-server`. The two programs communicate through the same authenticated HTTP API on every platform.
 
 **Rationale** Operators can download once and decide where to host the server. Platform-specific process and file handling stays on the server side of the API.
 

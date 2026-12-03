@@ -1,9 +1,13 @@
 package model
 
-import "testing"
+import (
+	"os"
+	"path/filepath"
+	"testing"
+)
 
 func TestOpenMigratesLegacyRunWithoutChangingWorkflowState(t *testing.T) {
-	ctx, dir := t.Context(), t.TempDir()
+	ctx, dir := t.Context(), filepath.Join(t.TempDir(), "state #1 100%")
 	db, err := Open(ctx, dir)
 	if err != nil {
 		t.Fatal(err)
@@ -20,6 +24,9 @@ func TestOpenMigratesLegacyRunWithoutChangingWorkflowState(t *testing.T) {
 	}
 	if err := db.Close(); err != nil {
 		t.Fatal(err)
+	}
+	if info, err := os.Stat(filepath.Join(dir, "runs.db")); err != nil || info.Size() == 0 {
+		t.Fatalf("database missing at configured path: %v, %v", info, err)
 	}
 	db, err = Open(ctx, dir)
 	if err != nil {

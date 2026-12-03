@@ -11,9 +11,39 @@ import (
 	lg "charm.land/lipgloss/v2"
 )
 
+func TestNativeClientSettingsOverrideLegacySettings(t *testing.T) {
+	dir := t.TempDir()
+	t.Setenv("HOME", dir)
+	t.Setenv("USERPROFILE", dir)
+	t.Setenv("AppData", dir)
+	t.Setenv("XDG_CONFIG_HOME", dir)
+	base, err := os.UserConfigDir()
+	if err != nil {
+		t.Fatal(err)
+	}
+	write := func(path, server string) {
+		t.Helper()
+		if err := os.MkdirAll(filepath.Dir(path), 0700); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(path, []byte(`{"server":"`+server+`"}`), 0600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	write(filepath.Join(dir, "gomlin-v2", "client.json"), "https://legacy.example")
+	write(filepath.Join(base, "gomlin", "client.json"), "https://current.example")
+	cfg, err := LoadClientConfig("")
+	if err != nil || cfg.Connection.Server != "https://current.example" {
+		t.Fatalf("native client config: %+v, %v", cfg.Connection, err)
+	}
+}
+
 func TestClientConfigIgnoresLegacyLayout(t *testing.T) {
 	dir := t.TempDir()
 	t.Setenv("XDG_CONFIG_HOME", dir)
+	t.Setenv("HOME", dir)
+	t.Setenv("USERPROFILE", dir)
+	t.Setenv("AppData", dir)
 	cfg, err := LoadClientConfig("")
 	stock := cfg.Theme
 	if err != nil || stock != DefaultTheme() {

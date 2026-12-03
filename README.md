@@ -6,14 +6,13 @@ Gomlin runs configurable agent workflows on Git repositories. Plan a ticket, sav
 
 ## Downloads
 
-The [latest main build](https://github.com/gomnium/Gomlin/releases/latest) includes the commit ID and SHA-256 checksums. Extract the archive and run `gomlin --version` to see which build you have.
+The [latest main build](https://github.com/gomnium/Gomlin/releases/latest) includes the commit ID and SHA-256 checksums. Each archive contains both executables and a `server.example.json` configuration template. Extract it and run `gomlin --version` and `gomlin-server --version` to check their build IDs. In PowerShell, use `.\gomlin.exe` and `.\gomlin-server.exe`.
 
 | Platform | Contents |
 | --- | --- |
 | [Linux x64](https://github.com/gomnium/Gomlin/releases/latest/download/gomlin-linux-amd64.tar.gz) | Client and server |
 | [macOS Apple Silicon](https://github.com/gomnium/Gomlin/releases/latest/download/gomlin-darwin-arm64.tar.gz) | Client and server |
-| [macOS Intel](https://github.com/gomnium/Gomlin/releases/latest/download/gomlin-darwin-amd64.tar.gz) | Client and server |
-| [Windows x64](https://github.com/gomnium/Gomlin/releases/latest/download/gomlin-windows-amd64.zip) | Native client for a running Gomlin server |
+| [Windows x64](https://github.com/gomnium/Gomlin/releases/latest/download/gomlin-windows-amd64.zip) | Client and server |
 
 ## Build
 

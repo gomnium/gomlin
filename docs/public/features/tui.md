@@ -24,7 +24,7 @@ The table lists saved sessions newest first. Press **↑/↓** to select one, **
 
 Live output is held in server memory during the active turn. The view retains up to 32 agents, 24 activity entries and eight recent tool calls per agent, with roughly 4 KiB each for the latest message and each tool’s output. The ordinary overview and saved history omit transcript text.
 
-To customize the theme, copy `examples/client.json` to `~/.config/gomlin-v2/client.json` on the machine and account running the TUI. The client respects `XDG_CONFIG_HOME`. Use `--config PATH` or `GOMLIN_CLIENT_CONFIG` for another file.
+To customize the theme, copy `examples/client.json` to `gomlin/client.json` in the [OS user configuration directory](../reference/configuration.md) on the machine running the TUI. Use `--config PATH` or `GOMLIN_CLIENT_CONFIG` for another file.
 
 Each theme color is optional and accepts `#RRGGBB`. `primary` is normal text, `accent` marks focus and borders, and `backdrop` colors everything behind the active dialog. Footer text and background, secondary text, success, warning and error colors are also configurable. Changes take effect the next time you open the client.
 

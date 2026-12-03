@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"os"
 	"path/filepath"
+	"runtime"
 	"slices"
 	"strings"
 	"testing"
@@ -19,7 +20,11 @@ func TestACPServiceUserLogin(t *testing.T) {
 			if _, err := p.Prepare(nil); err == nil {
 				t.Fatal("accepted missing adapter")
 			}
-			if err := os.WriteFile(filepath.Join(bin, "adapter"), []byte("#!/bin/sh\nexit 1\n"), 0700); err != nil {
+			name := "adapter"
+			if runtime.GOOS == "windows" {
+				name += ".exe"
+			}
+			if err := os.WriteFile(filepath.Join(bin, name), nil, 0700); err != nil {
 				t.Fatal(err)
 			}
 			env, err := p.Prepare([]string{"HOME=/service", "OPENAI_API_KEY=sample-api-key", "CI_JOB_TOKEN=private"})
